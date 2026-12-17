@@ -4,7 +4,7 @@
 
 # One Pass, Mod 97, No Strings
 
-Fastest bulk IBAN checksum validator in Node: one byte-level pass, spaces stripped, uppercase folded, mod-97 over the rearranged IBAN, exact '<CC> VALID/INVALID' output per line. A dependency-free Node 22 program (`main.mjs`) makes one
+Fastest bulk IBAN checksum validator in Node: one byte-level pass, spaces stripped, uppercase folded, mod-97 over the rearranged IBAN, exact '<CC> VALID/INVALID' output per line. A dependency-free Node 22 program (`main.ts`) makes one
 byte-level pass over the input: spaces are stripped, letters are
 uppercased, each candidate is checked for the IBAN shape
 (15-34 chars, two letters, two check digits, then alphanumerics) and
@@ -18,7 +18,7 @@ With case files present it reads every `/input/<id>.in` and writes
 `/output/<id>.out`. Otherwise it reads stdin:
 
 ```sh
-printf 'GB82 WEST 1234 5698 7654 32\nDE89 3704 0044 0532 0130 01\n12345\n' | node main.mjs
+printf 'GB82 WEST 1234 5698 7654 32\nDE89 3704 0044 0532 0130 01\n12345\n' | node main.ts
 # GB VALID
 # DE INVALID
 # XX INVALID
